@@ -28,113 +28,99 @@ function TaskList({
     }
 
     return (
-        <div className="task-list">
-            {tasks.map((task) => (
-                <article className="task-card" key={task._id}>
+      <div className="task-list">
+        {tasks.map((task) => (
+          <article
+            className={`task-card ${
+              task.status === "Completed" ? "task-completed" : ""
+            }`}
+            key={task._id}
+          >
+            <div className="task-card-header">
+              {/* Toggle task status */}
+              <button
+                type="button"
+                className="task-status-icon"
+                onClick={() => onToggleStatus(task)}
+                disabled={updatingTaskId !== null}
+                aria-label={
+                  task.status === "Completed"
+                    ? `Mark ${task.title} as pending`
+                    : `Mark ${task.title} as completed`
+                }
+                title={
+                  task.status === "Completed"
+                    ? "Mark as pending"
+                    : "Mark as completed"
+                }
+              >
+                {task.status === "Completed" ? (
+                  <CircleCheck size={22} className="completed-icon" />
+                ) : (
+                  <Circle size={22} className="pending-icon" />
+                )}
+              </button>
 
-                    <div className="task-card-header">
+              <div className="task-info">
+                <h3>{task.title}</h3>
 
-                        {/* Toggle task status */}
-                        <button
-                            type="button"
-                            className="task-status-icon"
-                            onClick={() => onToggleStatus(task)}
-                            disabled={updatingTaskId !== null}
-                            aria-label={
-                                task.status === "Completed"
-                                    ? `Mark ${task.title} as pending`
-                                    : `Mark ${task.title} as completed`
-                            }
-                            title={
-                                task.status === "Completed"
-                                    ? "Mark as pending"
-                                    : "Mark as completed"
-                            }
-                        >
-                            {task.status === "Completed" ? (
-                                <CircleCheck
-                                    size={22}
-                                    className="completed-icon"
-                                />
-                            ) : (
-                                <Circle
-                                    size={22}
-                                    className="pending-icon"
-                                />
-                            )}
-                        </button>
+                {task.description && <p>{task.description}</p>}
+              </div>
 
-                        <div className="task-info">
-                            <h3>{task.title}</h3>
+              <div className="task-actions">
+                <Link
+                  to={`/tasks/${task._id}`}
+                  className="edit-button"
+                  aria-label={`Edit ${task.title}`}
+                  title="Edit task"
+                >
+                  <Pencil size={17} />
+                </Link>
 
-                            {task.description && (
-                                <p>{task.description}</p>
-                            )}
-                        </div>
+                <button
+                  className="delete-button"
+                  onClick={() => onDelete(task._id)}
+                  aria-label={`Delete ${task.title}`}
+                  title="Delete task"
+                >
+                  <Trash2 size={17} />
+                </button>
+              </div>
+            </div>
 
-                        <div className="task-actions">
+            <div className="task-card-footer">
+              <div className="task-date">
+                <CalendarDays size={16} />
 
-                            <Link
-                                to={`/tasks/${task._id}`}
-                                className="edit-button"
-                                aria-label={`Edit ${task.title}`}
-                                title="Edit task"
-                            >
-                                <Pencil size={17} />
-                            </Link>
+                <span>
+                  {task.dueDate
+                    ? new Date(task.dueDate).toLocaleDateString("en-GB", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                        timeZone: "UTC",
+                      })
+                    : "No due date"}
+                </span>
+              </div>
 
-                            <button
-                                className="delete-button"
-                                onClick={() => onDelete(task._id)}
-                                aria-label={`Delete ${task.title}`}
-                                title="Delete task"
-                            >
-                                <Trash2 size={17} />
-                            </button>
+              <div className="task-badges">
+                <span
+                  className={`task-badge priority-${task.priority.toLowerCase()}`}
+                >
+                  {task.priority}
+                </span>
 
-                        </div>
-
-                    </div>
-
-                    <div className="task-card-footer">
-
-                        <div className="task-date">
-                            <CalendarDays size={16} />
-
-                            <span>
-                                {task.dueDate
-                                    ? new Date(task.dueDate)
-                                        .toLocaleDateString("en-GB", {
-                                            day: "numeric",
-                                            month: "short",
-                                            year: "numeric",
-                                            timeZone: "UTC"
-                                        })
-                                    : "No due date"}
-                            </span>
-                        </div>
-
-                        <div className="task-badges">
-
-                            <span
-                                className={`task-badge priority-${task.priority.toLowerCase()}`}
-                            >
-                                {task.priority}
-                            </span>
-
-                            <span
-                                className={`task-badge status-${task.status.toLowerCase()}`}
-                            >
-                                {task.status}
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                </article>
-            ))}
-        </div>
+                <span
+                  className={`task-badge status-${task.status.toLowerCase()}`}
+                >
+                  {task.status}
+                </span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
     );
 }
 

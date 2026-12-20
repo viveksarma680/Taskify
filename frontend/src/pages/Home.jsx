@@ -77,6 +77,7 @@ function Home() {
             } finally {
                 if (!controller.signal.aborted) {
                     setLoading(false);
+                    // updates the state and triggers a re-render of Home.
                 }
             }
         };
@@ -233,7 +234,7 @@ function Home() {
                     </div>
                 ) : (
                     <TaskList
-                        tasks={tasks}
+                        tasks={tasks}  //Then Home passes the updated tasks to the child component through props:
                         onDelete={handleDelete}
                         onToggleStatus={handleToggleStatus}
                         updatingTaskId={updatingTaskId}

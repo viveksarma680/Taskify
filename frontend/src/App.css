@@ -499,7 +499,7 @@
 
 .task-card {
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 2px solid #d3d3d3;
     border-radius: 12px;
     padding: 20px;
     box-shadow: var(--shadow);
@@ -559,11 +559,29 @@
 }
 
 .completed-icon {
-    color: var(--success);
+    fill: #059669;
+    color: #ffffff;
 }
 
 .pending-icon {
     color: #94a3b8;
+}
+
+.task-completed {
+    background: #f0fdf4;
+    border: 1px solid #10b981;
+    /* border-left: 4px solid #10b981; */
+}
+
+.task-completed:hover {
+    border-color: #86efac;
+    border-left-color: #10b981;
+}
+
+.task-completed .task-info h3,
+.task-completed .task-info p {
+    text-decoration: line-through;
+    color: #64748b;
 }
 
 
@@ -641,30 +659,30 @@
 /* Priority colors */
 
 .priority-high {
-    background: #fef2f2;
+    background: #e5bfbf;
     color: #b91c1c;
 }
 
 .priority-medium {
-    background: #fffbeb;
+    background: #eee7c8;
     color: #92400e;
 }
 
 .priority-low {
-    background: #ecfdf5;
-    color: #047857;
+    background: #dae5f4;
+    color: #2563eb;
 }
 
 
 /* Status colors */
 
 .status-pending {
-    background: #fff7ed;
+    background: #ecddca;
     color: #c2410c;
 }
 
 .status-completed {
-    background: #ecfdf5;
+    background: #c1edd9;
     color: #047857;
 }
 
@@ -741,6 +759,63 @@
     }
 
     .task-card {
+        padding: 14px;
+    }
+
+    .task-card-header {
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .task-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .task-status-icon {
+        width: 36px;
+        height: 44px;
+        min-height: 44px;
+    }
+
+    .task-actions {
+        gap: 6px;
+        margin-left: 0;
+    }
+
+    .task-actions .edit-button,
+    .task-actions .delete-button {
+        width: 36px;
+        height: 44px;
+        min-height: 44px;
+    }
+
+    .task-card-footer {
+        margin-top: 12px;
+        padding-top: 12px;
+        gap: 8px;
+    }
+
+    .task-date {
+        font-size: 12px;
+    }
+
+    .task-badge {
+        font-size: 11px;
+        padding: 4px 8px;
+    }
+}
+
+/* @media (max-width: 600px) {
+    .task-filter {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px;
+    }
+
+    .task-card {
         padding: 16px;
     }
 
@@ -756,7 +831,7 @@
     .task-actions {
         margin-left: auto;
     }
-}
+} */
 
 @media (max-width: 480px) {
     .dashboard-brand {
