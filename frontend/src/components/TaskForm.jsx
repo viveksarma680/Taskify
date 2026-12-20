@@ -10,6 +10,8 @@ function TaskForm({
 }) {
     const isEditing = Boolean(initialData._id);
 
+    const today = new Date().toLocaleDateString("en-CA");
+
     const [title, setTitle] = useState(
         initialData.title || ""
     );
@@ -86,6 +88,7 @@ function TaskForm({
                 <input
                     id="task-date"
                     type="date"
+                    min={today}
                     value={dueDate}
                     onChange={(e) => setDueDate(e.target.value)}
                 />
