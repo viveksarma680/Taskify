@@ -8,6 +8,8 @@ Taskify is a full-stack task management application built using the MERN stack (
 - Backend: https://taskify-backend-h1rd.onrender.com
 - GitHub: https://github.com/viveksarma680/Taskify
 
+**Note:** The backend is hosted on Render's free tier, which goes to sleep after 15 minutes of inactivity. The first request may take approximately 60 seconds to respond due to a cold start. Subsequent requests respond normally.
+
 ## Features
 
 - User registration, login, and logout.
